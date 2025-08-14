@@ -1,0 +1,9 @@
+scikit-image
+imutils
+opencv-python
+requests
+pillow
+fastapi
+uvicorn
+python-multipart
+jinja2

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PAN CARD VERIFICATION - Result</title>
+        <link rel="stylesheet" href="/static/output.css" />
+    </head>
+    <body class="flex justify-center items-center min-h-screen bg-emerald-100">
+        <div class="rounded-lg p-8 shadow-lg max-w-4xl w-full bg-violet-300">
+            <h1 class="text-zinc-900 text-center text-4xl font-bold mb-5">Verification Result</h1>
+
+            <div class="text-center mb-6">
+                <p class="text-lg">SSIM Score: <b>{{ score }}</b></p>
+                <h2 class="text-xl font-semibold">
+                    Status:
+                    <span class="{{ 'text-green-700' if status=='Original' else 'text-red-700' }}"> {{ status }} </span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-center font-semibold mb-2">Uploaded (Highlighted)</h3>
+                    <img src="{{ uploaded_url }}" alt="Uploaded" class="mx-auto border border-gray-300 rounded" />
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-center font-semibold mb-2">Difference Heatmap</h3>
+                    <img src="{{ diff_url }}" alt="Diff" class="mx-auto border border-gray-300 rounded" />
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <a
+                    href="/"
+                    class="inline-block px-5 py-2 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-lg transition duration-200"
+                >
+                    Check Another
+                </a>
+            </div>
+        </div>
+    </body>
+</html>
